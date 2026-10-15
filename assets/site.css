@@ -1,0 +1,74 @@
+/* Bright VA palette: patriotic blue band, signal red and gold accents on clean white */
+:root{
+  --blue:#1d5fe0; --blue-deep:#0f3fa8; --red:#e61e37; --gold:#ffc400; --sky:#e8f0ff;
+  --bg:#f7f9ff; --surface:#ffffff; --ink:#0f1b33; --muted:#4a5a78; --line:#cdd8f0;
+  --ok:#14a44d; --ok-soft:#dcf7e6; --bad:#e61e37; --bad-soft:#ffe3e7;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --shadow:var(--shadow); --shadow-hi:var(--shadow-hi); --on-color:#ffffff;
+  color-scheme:light;
+}
+/* Dark: deep navy ground, same bright red/gold signals, lifted blue for text and controls */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --blue:#4d8dff; --blue-deep:#0d2f7a; --red:#ff3b55; --gold:#ffc83d; --sky:#17243f;
+  --bg:#0a1120; --surface:#121c31; --ink:#e9efff; --muted:#a3b3d3; --line:#283a5c;
+  --ok:#3ddc84; --ok-soft:#0f3020; --bad:#ff5a6e; --bad-soft:#3b1420;
+  --shadow:rgba(0,0,0,.45); --shadow-hi:rgba(0,0,0,.6);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --blue:#4d8dff; --blue-deep:#0d2f7a; --red:#ff3b55; --gold:#ffc83d; --sky:#17243f;
+  --bg:#0a1120; --surface:#121c31; --ink:#e9efff; --muted:#a3b3d3; --line:#283a5c;
+  --ok:#3ddc84; --ok-soft:#0f3020; --bad:#ff5a6e; --bad-soft:#3b1420;
+  --shadow:rgba(0,0,0,.45); --shadow-hi:rgba(0,0,0,.6);
+  color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+/* Theme toggle */
+.band{position:relative}
+.theme-toggle{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));font:700 14px var(--body);color:#fff;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.theme-toggle:hover{background:rgba(255,255,255,.26)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Header band */
+.band{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);color:#fff;position:relative}
+.band .wrap{padding-block:58px 30px;display:grid;gap:6px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,3.6rem);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+.lede{margin:0;font-size:1.1rem;opacity:.95;max-width:60ch}
+.stripes{display:grid;grid-template-columns:3fr 1fr 2fr;height:10px}
+.stripes span:nth-child(1){background:var(--red)} .stripes span:nth-child(2){background:#fff} .stripes span:nth-child(3){background:var(--gold)}
+.back{color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.back:hover{text-decoration:underline}
+
+/* Hub tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;padding-block:36px 24px}
+.tile{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);border:3px solid transparent;box-shadow:0 10px 30px var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tile img{aspect-ratio:900/1314;width:100%;object-fit:cover}
+.tile:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--shadow-hi)}
+.tile-guide:hover{border-color:var(--gold)} .tile-bank:hover{border-color:var(--red)}
+.tile-body{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
+.tile h2{font-family:var(--display);font-weight:800;font-size:2.1rem;margin:0;line-height:1}
+.tile p{margin:0;color:var(--muted)}
+.pill{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.tile-guide .pill{background:var(--gold);color:#0f1b33} .tile-bank .pill{background:var(--red);color:#fff}
+.go{font-weight:700;color:var(--blue);margin-top:4px}
+.foot{padding-block:8px 40px;color:var(--muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+/* Phones */
+@media (max-width:600px){
+  body{font-size:16px}
+  .band .wrap{padding-block:56px 22px}
+  .lede{font-size:1rem}
+  .tiles{gap:18px;padding-block:22px 16px}
+  .tile img{aspect-ratio:auto;max-height:340px;object-position:top}
+  .tile h2{font-size:1.8rem}
+  .theme-toggle{font-size:13px;padding:5px 12px}
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSRDM Study Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/study-guide.css">
+</head>
+<body>
+<header class="band band-guide">
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+  <div class="wrap">
+    <a class="back" href="index.html">← Study Hub</a>
+    <p class="eyebrow">VA Physical Security &amp; Resiliency Design Manual · Oct 1, 2020 · Rev. May 1, 2024</p>
+    <h1>Study Guide</h1>
+    <p class="lede">The whole manual, chapter by chapter: what each section requires and the numbers you need to know cold.</p>
+  </div>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+</header>
+
+<nav class="toc" aria-label="Chapters">
+  <div class="wrap toc-inner">
+    <a href="#numbers">Key numbers</a>
+    <a href="#ch1">1 Intro</a>
+    <a href="#ch2">2 Risk</a>
+    <a href="#ch3">3 Site</a>
+    <a href="#ch4">4 Entrances</a>
+    <a href="#ch5">5 Functional Areas</a>
+    <a href="#ch6">6 Envelope</a>
+    <a href="#ch7">7 Structure</a>
+    <a href="#ch8">8 Utilities</a>
+    <a href="#ch9">9 Building Systems</a>
+    <a href="#ch10">10 Security Systems</a>
+  </div>
+</nav>
+
+<main class="wrap guide">
+
+<section id="numbers" class="block">
+  <h2><span class="num">★</span> Numbers to know cold</h2>
+  <p class="intro">If you only memorize one page, make it this one. Section numbers point back to the manual.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Requirement</th><th>Critical</th><th>Essential / Ancillary</th><th>§</th></tr></thead>
+    <tbody>
+      <tr><td>Continued operations (Critical &amp; Essential)</td><td colspan="2">96 hours minimum</td><td>1.1</td></tr>
+      <tr><td>Standoff, unscreened vehicles</td><td>50 ft (15 m)</td><td>25 ft (7.6 m)</td><td>3.3</td></tr>
+      <tr><td>Standoff, screened vehicles</td><td colspan="2">5 ft (1.5 m)</td><td>3.3</td></tr>
+      <tr><td>Patient drop-off / staging from building</td><td colspan="2">50 ft (Ancillary may use 25 ft)</td><td>4.3.1</td></tr>
+      <tr><td>Exterior structural design threat</td><td>W2 at 50 ft</td><td>W1 at 25 ft</td><td>T 7-1</td></tr>
+      <tr><td>Interior structural design threat</td><td>W1</td><td>W0</td><td>T 7-1</td></tr>
+      <tr><td>Façade threat / max blast load</td><td>W1 / GP2, rebound included</td><td>W1 / GP1, no rebound</td><td>T 6-1</td></tr>
+      <tr><td>Glass performance</td><td>Cracks but stays in frame</td><td>Fragments land ≤ 10 ft inside</td><td>T 6-3</td></tr>
+      <tr><td>Frame deformation (blast / balanced)</td><td>L/40 / L/20</td><td>L/20 / L/14</td><td>T 6-4</td></tr>
+      <tr><td>Primary structure damage limit</td><td>Superficial</td><td>Moderate</td><td>T 7-2</td></tr>
+      <tr><td>Progressive collapse method (3+ stories)</td><td>Tie Force + Enhanced Local + Alternate Path</td><td>Tie Force</td><td>T 7-3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="facts">
+    <div class="fact"><b>UL 752 Level 3</b> + 15-min forced entry<span>Guard houses, SCC, cashier, pharmacy windows, vivarium doors</span></div>
+    <div class="fact"><b>UL 752 Level 4</b><span>Police Operations Room facing unscreened public</span></div>
+    <div class="fact"><b>50 ft</b><span>Most "keep away from loading dock / mailroom / lobby" distances</span></div>
+    <div class="fact"><b>25 mph</b><span>Max approach speed on access roads and to loading docks</span></div>
+    <div class="fact"><b>4,000 lb @ 30 mph</b><span>Anti-ram barrier test, ≤ 3.3 ft penetration</span></div>
+    <div class="fact"><b>66 ft</b><span>Separation of redundant telecom services and Entrance Rooms</span></div>
+    <div class="fact"><b>40 gal / person / day</b><span>Potable water, 4 days</span></div>
+    <div class="fact"><b>10 min UPS</b><span>Entrance, Computer, and Telecom Rooms at full output</span></div>
+  </div>
+</section>
+
+<section id="ch1" class="block">
+  <h2><span class="num">1</span> Introduction</h2>
+  <ul>
+    <li><b>Scope:</b> baseline physical security and resiliency for VA-<em>owned</em> new buildings, additions, and renovations. Supersedes the 2015 PSDM.</li>
+    <li><b>Renamed categories:</b> Mission Critical → <b>Critical</b>; Life-Safety Protected → <b>Ancillary</b>; <b>Essential</b> is new in between.</li>
+    <li><b>Not cybersecurity.</b> Cyber appears only where it protects physical security systems. The PSRDM never overrides NFPA 101 life safety.</li>
+    <li><b>Authority:</b> EO 12656 (1988), PL 107-188 (Bioterrorism Act 2002), PL 107-287 (VA Emergency Preparedness Act 2002), 38 USC 901.</li>
+    <li><b>Basis:</b> assessments of 118 facilities produced 24 strategies, approved 2006.</li>
+    <li><b>Adoption:</b> Major projects not past the 35% design milestone (SD2) must use this edition.</li>
+    <li><b>No risk assessment = baseline applies.</b> Deviations go to the AHJ (VHA: Healthcare Engineering Oversight Committee).</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Designation</th><th>Must do during/after an event</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip c-crit">Critical</span></td><td>Stay fully functional. No Type V construction.</td><td>Hospital, acute care, ED, inpatient MH, police/fire, CDC data center, hazmat storage, wet labs</td></tr>
+      <tr><td><span class="chip c-ess">Essential</span></td><td>Stay functional with minor repairs; utility redundancy (Ch 8–9)</td><td>Community Living Center, inpatient dietetics, Domiciliary/RRTP, inpatient hospice</td></tr>
+      <tr><td><span class="chip c-anc">Ancillary</span></td><td>Protect life safety only</td><td>Offices, canteen, credit union, child care, outpatient MH, parking garage, dry labs</td></tr>
+      <tr><td><span class="chip c-var">Varying</span></td><td>Follow the highest function supported</td><td>Generators, energy plant, imaging. ASC defaults Critical; CMOP defaults Essential</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>VBA</b> defaults to Ancillary. <b>Leased</b> facilities follow the ISC Risk Management Process instead.</li>
+    <li><b>NFPA 99 Category 1</b> space (failure likely to cause major injury or death) → must be Critical.</li>
+    <li><b>Flood:</b> no new facilities in the 100-year floodplain (EO 11988).</li>
+    <li><b>Six specialists</b> on the design team from concept: physical security (CPP/PSP), control systems cyber, ESS, ICT, systems integrator, structural blast PE.</li>
+    <li><b>CUI (EO 13556):</b> security drawings and assessments are need-to-know, returned or destroyed, never shown publicly.</li>
+  </ul>
+</section>
+
+<section id="ch2" class="block">
+  <h2><span class="num">2</span> Using the Manual &amp; Risk</h2>
+  <ul>
+    <li><b>Risk = threat/hazard + vulnerability + consequences.</b> Steps: assets → threats → vulnerability → consequences → risk.</li>
+    <li>Risk assessment is done in planning, <b>before scope and budget</b>, and is required to deviate. An <b>HVA is not a substitute</b>.</li>
+    <li><b>Primary threats:</b> routine crime and workplace violence. Vulnerability tool: <b>MIST</b>.</li>
+    <li><b>Zones of concern, public sites (4):</b> lobby, waiting areas, mailroom, loading dock. Hospital shootings 2000–2011: ED 29%, parking 23%, patient rooms 19%.</li>
+    <li><b>Consequences (4):</b> human, economic, mission, psychological.</li>
+    <li><b>Relative risk = O × V × I</b> (Occurrence, Vulnerability, Importance; FEMA 426).</li>
+    <li><b>Physical security specialist:</b> 5 years' experience, CPP or PSP (ASIS).</li>
+    <li><b>Renovation rule (Table 2-1):</b> ≥ 50% of a building, floor, or functional area → the whole must comply; &lt; 50% → only the renovated part. Systems: 5-year lookback counts toward 50%.</li>
+    <li><b>ISC comparison:</b> ISC uses Facility Security Levels 1–5 and Levels of Protection; VA uses Critical/Essential/Ancillary baselines.</li>
+  </ul>
+</section>
+
+<section id="ch3" class="block">
+  <h2><span class="num">3</span> Site Considerations</h2>
+  <h3>CPTED</h3>
+  <ul>
+    <li><b>Natural surveillance:</b> sight lines, no hiding spots.</li>
+    <li><b>Natural access control:</b> entrances, fences, landscaping steer people.</li>
+    <li><b>Natural territorial reinforcement:</b> paving and grade changes mark private space.</li>
+    <li><b>Target hardening:</b> boulders, planters, street furniture.</li>
+    <li><b>Lighting</b> is the single most important CPTED feature (3.8).</li>
+  </ul>
+  <h3>Standoff, perimeter, and vehicles</h3>
+  <ul>
+    <li>Standoff is measured to the <b>curb line</b> of internal roads and parking (or the perimeter fence). Drop-off inside standoff uses a <b>structurally independent entrance pavilion</b>.</li>
+    <li><b>Gates:</b> card-operated outside; vehicle gates lockable but not anti-ram; pedestrian gates swing outward. Best vehicle gate: cantilever/sliding.</li>
+    <li><b>Screening (Critical only):</b> guard houses UL 752 L3 + 15-min, crash barriers ≤ 3 ft, separate in/out lanes, 2 police parking spots.</li>
+    <li><b>Active anti-ram</b> = Critical only. <b>Passive</b> = all, required at hospital main entrances.</li>
+    <li><b>Parking:</b> none in or under new facilities. Approach roads ≤ <b>25 mph</b>. Staff lots card-gated. Ambulances exempt from standoff.</li>
+    <li><b>Fence clear zone:</b> 20 ft each side where land allows. <b>Signs:</b> don't label air intakes or fuel valves.</li>
+  </ul>
+  <h3>Five concentric points of control (Annex)</h3>
+  <ol class="rings">
+    <li><b>Property perimeter</b> fences and controlled gates</li>
+    <li><b>Building perimeter</b> doors, IDS, SSTV, screening</li>
+    <li><b>Public vs. staff-only</b> areas (pharmacy prep, labs, operations)</li>
+    <li><b>Authorized vs. unauthorized staff</b> areas (records, labs, cashiers)</li>
+    <li><b>Restricted areas</b>: SCC, select agents, narcotics, caches</li>
+  </ol>
+</section>
+
+<section id="ch4" class="block">
+  <h2><span class="num">4</span> Building Entrances &amp; Exits</h2>
+  <ul>
+    <li>Limit public entrances. Each has a point of physical control and a <b>screening vestibule</b> with power and data for metal detectors and X-ray.</li>
+    <li>Preferred vestibule: <b>standalone and structurally isolated</b> (laminated glass still required). If it shares a wall with the lobby, that wall is blast-designed.</li>
+    <li><b>All lobby glazing laminated</b>, interior and exterior. Lobbies kept at <b>positive pressure</b>.</li>
+    <li>Drop-off canopy columns: anti-ram plus finishes preventing detonation within <b>6 in.</b> No drop-offs under the building.</li>
+    <li>Trash and letter boxes: not within <b>5 ft</b> of load-bearing elements; within 50 ft (25 ft Ancillary) they must resist a W0 charge.</li>
+    <li>Guard station in an SCC: <b>UL 752 Level 3</b>. Intercom from front door to guard desk and SCC.</li>
+    <li>Emergency responders: <b>PACS-secured House Key Lock Box</b> near the Fire Command Center.</li>
+    <li><b>Egress is never blocked</b> by security devices. Emergency-only exits get <b>door status monitors</b>.</li>
+  </ul>
+</section>
+
+<section id="ch5" class="block">
+  <h2><span class="num">5</span> Functional Areas</h2>
+  <p class="intro">Theme: keep valuable and critical spaces <b>50 ft</b> from loading docks, mailrooms, and lobbies, and harden the ones holding cash, drugs, or agents.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Key requirements</th></tr></thead>
+    <tbody>
+      <tr><td>Agent Cashier</td><td>Not on an exterior wall. UL 752 L3 + 15-min. 9-gauge expanded metal slab-to-slab. Hidden duress alarm.</td></tr>
+      <tr><td>Caches</td><td>50 ft from dock and mailroom. No windows, hatches, or skylights. Card readers; no cypher locks. Boundary + volumetric IDS.</td></tr>
+      <tr><td>Childcare</td><td>Ground floor, away from main entrance. Fenced play area. Anti-ram at entrance. SSTV everywhere kids are.</td></tr>
+      <tr><td>Computer Room</td><td>50 ft from entrance, dock, mail; never above or below them. Above grade. Boundary IDS only.</td></tr>
+      <tr><td>Emergency Dept.</td><td>Only emergency and screened vehicles within 50 ft; none within 5 ft. Near police. Laminated glass at entrances.</td></tr>
+      <tr><td>Generators</td><td>EES generators = Critical. 50 ft from lobby, dock, mail (25 ft Ess/Anc). Indoors only; no remote radiators.</td></tr>
+      <tr><td>Fire Command Center</td><td>Identifiable from 50 ft. Always locked; responders only.</td></tr>
+      <tr><td>ICC / EOC</td><td>Away from high-risk areas. Redundant comms. HVAC always on. Doubles as a conference room.</td></tr>
+      <tr><td>Loading Dock</td><td>Structurally separate. 15 items banned within 50 ft. Pedestrian doors 4 ft from platform. Approach ≤ 25 mph. Air intakes 50 ft horizontal / 30 ft vertical.</td></tr>
+      <tr><td>Mailroom</td><td>On an exterior wall. Incoming unscreened mail in its own room. <b>Negative pressure</b>, dedicated filtered exhaust, cut-off switch.</td></tr>
+      <tr><td>Pharmacy</td><td>Employee-only corridor. Windows &lt; 18 ft get stainless mesh + IDS. Card readers only. No volumetric IDS if open 24/7.</td></tr>
+      <tr><td>Police Ops / Holding</td><td>Police Ops facing public: <b>UL 752 Level 4</b>. Holding: masonry walls, 1,000 lb shackle hasps, anti-ligature.</td></tr>
+      <tr><td>Records / Archives</td><td>50 ft from high-risk areas. SSTV must not record PHI.</td></tr>
+      <tr><td>Research / Vivarium</td><td>Select-agent doors biometric. Dirty/clean door alarm after 18 s. BSL-3 biometric must be contactless (iris/face).</td></tr>
+      <tr><td>Security Control Center</td><td>Mantrap entry, UL 752 L3. Not by the main lobby; no Holding Room; no remote door unlock. Small: ≤ 4 bays, 150–300 sq ft. Large: 5–8 bays, ≥ 500 sq ft. SER sized for 100% growth.</td></tr>
+      <tr><td>Hazardous Materials</td><td>Bio-waste ≤ 30 gal in occupied space. No fuel stored inside any building.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ch6" class="block">
+  <h2><span class="num">6</span> Building Envelope</h2>
+  <ul>
+    <li><b>Blast specialist:</b> PE, 5 years of dynamic blast analysis, 3 similar projects in the last 2 years.</li>
+    <li><b>W and GP values</b> live in the controlled <b>Data Definitions</b> document, need-to-know only.</li>
+    <li><b>Type V</b> buildings skip envelope blast design but still use laminated glass (7-mil film on existing windows).</li>
+    <li><b>Glass:</b> all new exterior glazing laminated (inner lite of IGUs). Evaluated at <b>500 breaks per 1,000</b>. Held with ½ in. bite and ⅜ in. structural silicone.</li>
+    <li><b>Balanced design:</b> frames and anchors resist the actual glass capacity so the frame doesn't fail first.</li>
+    <li><b>Doors:</b> 14-gauge minimum, laminated glass, open toward the detonation. Roll-up doors exempt but need cable catch when protecting critical gear.</li>
+    <li><b>Renovations:</b> unreplaced glass gets 7-mil anti-shatter film. <b>Operable windows</b> discouraged; test per ASTM F1642 in the open position.</li>
+    <li><b>Critical equipment:</b> blast screen walls ≥ <b>2 ft</b> above equipment. Intakes deny line of sight; otherwise use distributed redundancy.</li>
+    <li><b>Methods:</b> loads from UFC 3-340-01 (CONWEP); response by SDOF or FEM; glass by WINGARD or SBEDS-W.</li>
+  </ul>
+</section>
+
+<section id="ch7" class="block">
+  <h2><span class="num">7</span> Structural System</h2>
+  <ul>
+    <li>Structural hardening resists a specific threat; <b>progressive collapse design</b> adds robustness against undefined events.</li>
+    <li><b>Interior threat location:</b> 12 in. above slab at bay center, 12 in. from columns. Applies to loading docks, mailrooms, main lobbies.</li>
+    <li><b>Critical</b>: no progressive collapse, economically repairable, usable after repairs. <b>Essential/Ancillary</b>: no collapse, may not be repairable.</li>
+    <li><b>Priority:</b> primary structure → secondary structure → primary non-structural (anything &gt; 31 lb overhead gets lateral ties) → secondary non-structural.</li>
+    <li><b>Buried utilities</b> serving Critical facilities: 12 in. from the W2 crater edge, unless exempt (&gt; 5 ft deep, concrete-encased, 3 in. paving, 8 ft 6 in. from unscreened parking, redundant, or screened-only area).</li>
+    <li><b>Base shear:</b> V<sub>b</sub> = 3πI ÷ (2T√(2µ−1)), with µ = seismic R.</li>
+    <li><b>Progressive collapse:</b> 1–2 story buildings exempt. Columns closer than 30% of the largest bay are removed together.</li>
+    <li><b>Anti-ram:</b> stop a 4,000 lb vehicle at 30 mph within 3.3 ft (ASTM F2656 / F3016 / DOS SD-STD-02.01).</li>
+  </ul>
+</section>
+
+<section id="ch8" class="block">
+  <h2><span class="num">8</span> Utilities &amp; Building Services</h2>
+  <ul>
+    <li>Applies to Critical and Essential. Nothing needed to keep operating may sit in a high-risk area.</li>
+    <li><b>Water:</b> two full-demand connections at separate protected points; onsite well if no second source. Separate potable and industrial/fire loops.</li>
+    <li><b>Electric:</b> two services from separate substations; feeders underground, <b>50 ft</b> apart, never in one raceway.</li>
+    <li><b>Telecom:</b> two services per provider, <b>66 ft</b> apart. Underground ring; 40% conduit fill; 2 spare 4 in. conduits; manholes ≤ 400 ft apart.</li>
+    <li><b>Energy Center:</b> sustain service <b>96 hours</b>. Long-lead protection ≤ 20% of protected equipment cost.</li>
+    <li><b>Storage:</b> water and generator fuel 96 h; boiler fuel 10 extreme heating days (coal/oil main fuel: 15 days).</li>
+    <li><b>Potable water:</b> 40 gal per person per day × 4 days. Fire water for the single worst-case fire. Sprinklers throughout.</li>
+    <li><b>Water shortage:</b> never shut off AC (mold); raise setpoints to 78–82 °F.</li>
+    <li><b>Fuel tanks above grade:</b> horizontal, blast screen walls 2 ft above. <b>Water towers:</b> fence, no blast wall needed.</li>
+    <li>Pad-mounted outdoor electrical gear not allowed unless protected like indoor gear. Manholes get lockable covers.</li>
+  </ul>
+</section>
+
+<section id="ch9" class="block">
+  <h2><span class="num">9</span> Building Systems</h2>
+  <ul>
+    <li><b>Modularity</b> per the VA Hospital Building System (VAHBS).</li>
+    <li><b>HVAC:</b> major equipment above the ground floor and above grade. Emergency chilled water and steam connections.</li>
+    <li><b>Air intakes:</b> 50 ft from idling vehicles; 30 ft above grade or on the roof away from the edge; alarmed.</li>
+    <li><b>EES branches:</b> Life Safety, Critical, Equipment. <b>Standby generators</b> carry the entire campus load (standalone Ancillary on campus: HVAC + emergency lighting only).</li>
+    <li><b>UPS:</b> 10 minutes at full output for Entrance, Computer, and Telecom Rooms; 4 h+ if no EES or standby.</li>
+    <li><b>Entrance Room:</b> above flood level, 50 ft from high-risk areas, 25 ft from outside walls and deliveries, 66 ft from other Entrance Rooms, never under water-using rooms.</li>
+    <li><b>Medical gas:</b> secured against tampering, with restricted emergency connection points.</li>
+  </ul>
+</section>
+
+<section id="ch10" class="block">
+  <h2><span class="num">10</span> Security Systems (ESS)</h2>
+  <p class="intro">ESS = PACS, IDS, SSTV, DSPI (duress, phones, intercom), MNS, SCC, PAL, BHA, NSAS, and DSS. Existing facilities meet the same rules as new.</p>
+  <h3>Cyber and integration</h3>
+  <ul>
+    <li><b>Control systems cyber specialist:</b> GICSP or CISSP, 5 years. ESS authorized under <b>NIST SP 800 / RMF</b>. Connected via TIC and DHS Einstein.</li>
+    <li>All ESS on a common GUI, time-synced, on UPS and standby power. Critical facilities report to a <b>regional monitoring center</b>; consider PSIM.</li>
+    <li>Commissioning by an <b>independent third party</b> using UFC 4-021-02.</li>
+  </ul>
+  <h3>Subsystems</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>System</th><th>Rules to remember</th></tr></thead>
+    <tbody>
+      <tr><td>PACS</td><td>Card + PIN, FIPS 201, hardwired (HSPD-12, PPD-21, NIST SP 800-116). Biometrics secondary only. Fail-safe/fail-secure selectable locks. Rotary turnstiles discouraged.</td></tr>
+      <tr><td>IDS</td><td>UL 639. Man-passable = 96 sq in., smallest side &gt; 6 in. ≤ 3 like devices per zone within 50 ft. BMS both sides on roll-ups &gt; 80 in. Laminated glass &gt; 0.25 in. needs no IDS. No microwave near outdoor fluorescents.</td></tr>
+      <tr><td>SSTV</td><td>Standalone design. Fixed cameras for interiors and access points; P/T/Z for perimeter and exterior. Unique 20-character camera names. Wireless discouraged &gt; 1 year, never for Critical. PSU powers 4 exterior / 8 interior. DVR cleared at ≤ 60%.</td></tr>
+      <tr><td>Duress / Call-boxes</td><td>Silent alarm to continuous monitoring, tied to SSTV. No auto-dialers to 911. Pendants need a pull chain and work only on VA property. VOX intercoms not in noisy garages.</td></tr>
+      <tr><td>PA / MNS</td><td>Standalone PA. Fire alarm is never combined with security or building automation.</td></tr>
+      <tr><td>DSS</td><td>X-ray, WTMD, trace detectors used case by case (NTAS alerts). At minimum, rough-ins in the screening vestibule.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block cta">
+  <h2>Ready to test yourself?</h2>
+  <p>160 questions across all ten chapters, with explanations for every wrong answer.</p>
+  <a class="btn-cta" href="test-bank.html">Start the Test Bank →</a>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Source: <a href="https://www.cfm.va.gov/til/PhysicalSecurity/dmPhySec.pdf">VA PSRDM (Oct 1, 2020, rev. May 1, 2024)</a>. Study material for training use; the manual governs.</p>
+</footer>
+</body>
+</html>
