@@ -69,3 +69,28 @@
   .res-head .big{font-size:3rem}
   .hint{display:none}
 }
+
+/* Pause and resume. The new controls are held to WCAG AAA (7:1): the site's
+   own blue measures 5.58:1 as text on white and 3.2:1 under white text in the
+   dark theme, so they carry their own pair. Light: deep blue #0f3fa8, 9.14:1
+   either way round on white. Dark: pale blue #a9c6ff, 9.88:1 as text on the
+   card, and navy lettering on it at 10.96:1. */
+:root{--act:#0f3fa8; --act-on:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#a9c6ff; --act-on:#0a1120}}
+:root[data-theme="dark"]{--act:#a9c6ff; --act-on:#0a1120}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn.pause{padding:7px 16px;font-size:15px;border-color:var(--act);color:var(--act);background:var(--surface)}
+.btn.pause:hover{background:var(--act);color:var(--act-on)}
+.pause-panel{display:grid;gap:12px}
+.pause-h{font-family:var(--display);font-size:2.2rem;margin:0;color:var(--ink)}
+.pause-panel p{margin:0;color:var(--ink)}
+.pause-where{font-weight:700}
+.pause-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pause-panel .btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-color:var(--act);color:var(--act);background:var(--surface)}
+.pause-panel .btn.primary{background:var(--act);color:var(--act-on)}
+.pause-panel .btn:hover{background:var(--act);color:var(--act-on)}
+.pause-panel .btn.retake{background:var(--surface);color:var(--act);border-color:var(--act)}
+.pause-panel .btn.retake:hover{background:var(--act);color:var(--act-on)}
+.pause-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
+.pause-confirm[hidden]{display:none}   /* display:flex above would otherwise show the "clear them" button before Start over is pressed */
+@media (max-width:600px){.pause-acts .btn{flex:1 1 100%;justify-content:center;min-height:48px}}
