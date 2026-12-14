@@ -30,18 +30,25 @@ I go back to the study guide to reenforce the knowledge."
   text on white, 3.2:1 under white text in the dark theme. Light: #0f3fa8,
   9.14:1. Dark: #a9c6ff, 9.88:1 on the card, navy on it 10.96:1.
 
-**Known, not changed (measured on painted pixels and reported to the owner,
-16 October 2026):** the rest of the Test Bank page predates this and falls
-below the program's AAA floor in 24 text runs in the light theme and 18 in
-the dark, with a question answered. The worst: in dark, the header band (the
-"Test Bank" title 3.83:1 against 4.5, its eyebrow 2.73:1, the intro 3.8 to
-4.1:1, "← Study Hub" 3.68:1), the A–D letter badges (3.03:1) and the chapter
-chips (3.20:1); in light, the header band (eyebrow 4.30:1, intro and links
-about 5.7 to 5.9:1), the chapter chips (5.58:1), the chapter tag (4.87:1) and
-the grey score and question captions (6.6 to 6.9:1). Fixing them is a
-restyle of the site's own colours, so it waits for the owner's word.
+**AAA, the program footer, fonts on the site (14 December 2026).** The owner, 14 December 2026: "Yes, start on
+the single study sites" (the accreditation fixes); this is the restyle the October note above waited for.
+- `assets/aaa.css`, loaded last on every page, holds it all. The header band is a deeper royal blue in both themes
+  (white on its light end was 5.6:1, 3.9:1 in the dark theme; the gold eyebrow 3.7:1). In the light theme the blue,
+  red, green and grey are deeper on white; in the dark theme they are lighter, with dark lettering on the blue, green
+  and red badges, buttons and answer letters (white on them was 3.2-3.5:1). The red badges and buttons are one deep red
+  in both themes. Before: 178 of 1,177 runs under the floor as the pages opened (light theme), 127 in the dark; 103
+  kinds after presses. After: none, light, dark and a dark device, and none in any state the drive reaches.
+- **An answered question** says which is right and which was yours in words (✓ Correct answer, ✗ Your answer) with a
+  thicker or dashed edge, not colour alone; the other options are no longer faded (they were at 55%).
+- **Back and Next**, when they can't be pressed, are solid silver with a dashed edge (faded, they were 1.2-1.8:1).
+- **The program footer** on all three pages; the source line stays above it as an aside.
+- **Fonts**: Barlow Condensed and Source Sans 3 are in `assets/fonts/` (Fontsource 5.1.0, Latin, SIL Open Font
+  License); nothing is fetched from Google any more.
 
-**Checks:** `node verify/pause.mjs` and `--plant` (eleven planted mistakes,
-all caught). It found the "clear them and start over" confirmation showing
-before Start over was pressed (a `display:flex` overriding `[hidden]`), which
-the first version of the check had missed; both are fixed.
+**Checks:** `bash verify/all.sh` runs them all and exits non-zero on any failure: the program's tools (see
+CySA-Sims' and Network-Sims' CLAUDE.md for how each works and was calibrated), `aaa-theme.mjs` (the theme saved as
+light, as dark, and a device set to dark with nothing saved), `psrdmdrive.mjs` (the Test Bank played in both themes: a
+wrong answer, a right one, the results, a retake, paused, Welcome back; marks in words, nothing faded; the original
+pages fail 16 of its checks), and the site's own `verify/pause.mjs` (and `--plant`: eleven planted
+mistakes, all caught). It found the "clear them and start over" confirmation showing before Start over was pressed (a
+`display:flex` overriding `[hidden]`), which the first version of the check had missed; both are fixed.

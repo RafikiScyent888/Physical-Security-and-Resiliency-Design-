@@ -27,7 +27,7 @@ import { createServer } from "http";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PW = process.env.PW || "/opt/node22/lib/node_modules/playwright/index.mjs";
-const CHROME = process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const CHROME = process.env.CHROME || "/opt/pw-browsers/chromium";
 const KEY = "psrdm-testbank-progress-v1";
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
 

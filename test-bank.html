@@ -5,10 +5,17 @@
 <script src="cwp-easier-reading.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PSRDM Test Bank</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/test-bank.css">
+<link rel="stylesheet" href="assets/aaa.css">
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;text-transform:none;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center;letter-spacing:normal;text-transform:none}
+@media print{#cwp-footer{background:#fff;color:#111;border-top-color:#111}#cwp-footer p{color:#111}}
+</style>
 </head>
 <body>
 <header class="band band-bank">
@@ -34,6 +41,7 @@
   <section class="card" id="card" aria-live="polite"></section>
   <p class="hint">Keyboard: A–D or 1–4 to answer · → next · ← back · Your place is saved on this device as you go</p>
 </main>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 
 <script src="assets/questions.js"></script>
 <script src="assets/test-bank.js"></script>

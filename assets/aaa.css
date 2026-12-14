@@ -1,0 +1,36 @@
+/* AAA contrast (14 December 2026): every text run 7:1 on painted pixels (4.5:1 for large text), in both themes, as each page opens
+   and after every press. Loaded last on every page. Same hues: the blue band deeper so the gold and white on it read, the blue and
+   red deeper on white and lighter on navy, dark lettering on the lighter shades in the dark theme. Nothing faded. */
+:root{--blue:#0f3fa8;--red:#990f26;--bad:#990f26;--ok:#08522a;--muted:#36435c;--on-blue:#ffffff;--on-ok:#ffffff;--on-bad:#ffffff;--mid:#8a5300;--focus:#0f3fa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#a9c6ff;--red:#ff8a99;--bad:#ff8a99;--ok:#3ddc84;--muted:#b4c2de;--on-blue:#0a1120;--on-ok:#0b1a12;--on-bad:#0a1120;--mid:#d98a00;--focus:#ffc83d}}
+:root[data-theme="dark"]{--blue:#a9c6ff;--red:#ff8a99;--bad:#ff8a99;--ok:#3ddc84;--muted:#b4c2de;--on-blue:#0a1120;--on-ok:#0b1a12;--on-bad:#0a1120;--mid:#d98a00;--focus:#ffc83d}
+:root[data-theme="light"]{--blue:#0f3fa8;--red:#990f26;--bad:#990f26;--ok:#08522a;--muted:#36435c;--on-blue:#ffffff;--on-ok:#ffffff;--on-bad:#ffffff;--mid:#8a5300;--focus:#0f3fa8}
+:focus-visible{outline-color:var(--focus)}
+
+/* the header band: deep royal blue in both themes (white on its light end was 5.6:1, 3.9:1 in the dark theme; the gold eyebrow 3.7:1) */
+.band{background:linear-gradient(135deg,#0b2d80 0%,#081f5c 100%)}
+.band :focus-visible{outline-color:#ffc400}
+.lede{opacity:1}
+.theme-toggle{background:#081f5c;border-color:#c7d6f5}
+.theme-toggle:hover{background:#0f3fa8}
+
+/* white lettering on blue, green and red, or dark lettering on their lighter dark-theme shades */
+th,.num,.c-anc,.chip[aria-pressed="true"],.opt .k,.btn.primary{color:var(--on-blue)}
+.chip-shuf[aria-pressed="true"]{color:#0f1b33}
+.opt.right .k{color:var(--on-ok)}
+.opt.wrong .k{color:var(--on-bad)}
+/* the red badges and buttons: one deep red in both themes, white lettering 8.6:1 */
+.tile-bank .pill,.c-crit,.btn-cta,.btn.retake{background:#990f26;border-color:#990f26;color:#fff}
+.btn-cta:hover{filter:none;background:#7d0c1f}
+.big.mid{color:var(--mid)}
+
+/* a question answered: right and wrong told in marks and words, not colour alone; the other options keep their full colour */
+.opt.dim{opacity:1}
+.opt.right::after,.opt.wrong::after{grid-column:2;font-size:14px;font-weight:700;color:var(--ink)}
+.opt.right::after{content:"\2713  Correct answer"}
+.opt.wrong::after{content:"\2717  Your answer"}
+.opt.right{border-width:3px}
+.opt.wrong{border-width:3px;border-style:dashed}
+
+/* a button that can't be pressed yet (Back on the first question, Next before an answer) */
+.btn:disabled,.btn:disabled:hover{opacity:1;background:#cbd5e1;color:#0b1220;border:2px dashed #475569;cursor:not-allowed}
